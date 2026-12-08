@@ -1,21 +1,14 @@
 # Gold & Currency Rates Email Notifier
 
-This project is a Python script that retrieves the current rates for gold and major currencies (EUR, USD, and CHF) in PLN using th [Metals API](https://metals.dev/). The script then sends these rates via email in a formatted HTML table. It is designed to run on a daily schedule using GitHub Actions, enabling fully automated, daily notifications.
+A Python script that sends a daily email with current reference rates and weekly, monthly, and yearly percentage changes for gold, EUR, USD, and CHF. Rate history is fetched from the [Frankfurter API](https://frankfurter.dev/); no API key is required.
 
-## Features
-
-- Fetches the current rates for:
-    - Gold (per ounce)
-    - Euro (EUR)
-    - US Dollar (USD)
-    - Swiss Franc (CHF)
-- Sends an email notification with a formatted HTML table of the latest rates.
-- Uses environment variables to securely access API keys and email credentials.
-- Runs automatically at a specified time each day through GitHub Actions.
+Gold is reported in PLN per troy ounce. Currency rates are reported in PLN per unit of currency. Percentage changes compare the latest available rate with the nearest available observation on or before the period's target date. The email uses green upward arrows for increases and red downward arrows for decreases.
 
 ## Requirements
 
 - Python 3.11
-- [Metals API](https://metals.dev/) account (for the `API_KEY`).
-- Gmail account for sending emails (for the `GMAIL_KEY`).
-- GitHub account to set up GitHub Actions.
+- A Gmail account configured to send email
+- GitHub Actions secrets (for scheduled runs):
+  - `GMAIL_KEY`: Gmail app password
+  - `EMAIL_SENDER`: sender email address
+  - `EMAIL_RECEIVER`: recipient email address
