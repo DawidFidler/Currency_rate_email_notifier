@@ -1,2 +1,5 @@
 .env
 .idea
+MAIN_PY_REPORT.md
+TEST_PY_REPORT.md
+test_main.py
